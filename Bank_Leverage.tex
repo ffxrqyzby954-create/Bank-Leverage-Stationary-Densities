@@ -1,0 +1,685 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools,tikz}
+\usepackage[hidelinks]{hyperref}
+\definecolor{sea}{RGB}{15,78,153}
+\definecolor{rust}{RGB}{170,41,36}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Law}{\mathcal L}
+\title[Stationary densities in the bank leverage model]{Stationary densities and the onset of period doubling in the bank leverage model}
+\author{Zhouding Liu}
+\date{Preliminary research draft, December 30, 2026}
+\subjclass[2020]{Primary 37H15, 91G80. Secondary 37E05, 60J05, 37G15}
+\keywords{Bank leverage, heteroscedastic noise, stochastic stability, invariant density, Lyapunov exponent, period doubling}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Lillo, Livieri, Marmi, Solomko and Vaienti conjectured that the
+stationary density of their noisy leverage map vanishes uniformly
+away from an attracting cycle. We prove exponential decay for the
+truncated Gaussian model. The basin need only be dense, and the map
+may expand at some phases of the cycle. In the larger class of
+perturbations with vanishing moments, the density can instead diverge
+at the critical point. We compute the leading correction to the
+average Lyapunov exponent at a stable cycle and its logarithmic
+divergence at a superstable cycle. Across a period doubling, the
+stationary fluctuations have scale $n^{-1/4}$ and a quartic limiting
+law. The first nonzero term of the exponent is negative throughout
+the critical window.
+\end{abstract}
+\maketitle
+
+\section{Which noise law is used?}
+
+A bank updates its estimate of risk from returns observed between
+rebalancing dates. In the model of Lillo, Livieri, Marmi, Solomko and
+Vaienti \cite{LL}, the number $n$ of fast observations controls the
+size of the noise in this update. The issue is whether leverage can
+spend appreciable time at values far from its deterministic cycle.
+The density matters even in a region with very little probability.
+In that region the function $\log|T'|$ used to measure stability
+may have a singularity.
+
+In \cite[Remark 4.7]{LL} the authors ask whether the stationary
+density tends uniformly to zero on compact sets disjoint from the
+attracting orbit. They establish weak convergence under a contraction
+on the whole stationary support and use an additional density
+condition for the exponent \cite[Proposition 4.5 and Theorem 4.10]{LL}.
+The related paper \cite[Observation 5.4]{JSP} also introduces this
+density condition as an assumption. We distinguish the specific
+kernel of \cite[Section~3.3]{LL} from the general hypotheses in their
+Section~3.2. The distinction changes the answer.
+
+For $0<\omega<1$ and $b>0$, write
+\begin{equation}\label{model}
+ D(x)=bx^2+\omega(1-x)^2,\quad
+ T(x)=\frac{x(1-x)}{\sqrt{D(x)}},\qquad
+ \sigma(x)=\frac{b x^3\sqrt{1-x^2}}{D(x)^{3/2}} .
+\end{equation}
+The state is the feedback coefficient used to express leverage in
+\cite{LL}. The positive fixed point is
+$p_*=\sqrt{1-\omega}/(\sqrt b+\sqrt{1-\omega})$.
+Let $c$ be the maximiser of $T$ and $\Delta=T(c)<1$. Put
+\[
+ U=(1+\Delta)/2,\quad
+ \beta=\frac{\min\{1-U,T(U)\}}{\max_{[0,1]}\sigma},\qquad
+ \eps=n^{-1/2}.
+\]
+The chain and its transition density in the interior are
+\begin{align}
+ X_{k+1}&=T(X_k)+\eps\sigma(X_k)Z_{k+1,n},\label{chain}\\
+ p_n(x,y)&=\frac{1}{d_n\eps\sigma(x)}
+  e^{-(y-T(x))^2/(2\eps^2\sigma(x)^2)}
+  \chi\left(\frac{y-T(x)}{\beta\sigma(x)}\right).\label{kernel}
+\end{align}
+Here the innovations are independent with density
+$d_n^{-1}e^{-z^2/2}\chi(\eps z/\beta)$, $d_n$ its normaliser.
+The fixed even continuous cutoff $\chi$ takes values in $[0,1]$,
+is one near zero, positive on $(-1,1)$ and zero outside it.
+This includes the smoothed truncation of \cite[(3.5)--(3.9)]{LL}.
+We study the absolutely continuous stationary law, excluding the
+absorbing state zero. Densities always mean the continuous version
+$h_n(y)=\int p_n(x,y)\,\mu_n(dx)$.
+
+An attracting cycle $\OO=\{z_0,\ldots,z_{m-1}\}$ here is locally
+asymptotically stable, with $Tz_j=z_{j+1}$, indices modulo $m$.
+We allow repelling orbits outside its basin. In particular, it is
+enough that the basin have full Lebesgue measure on the positive
+invariant interval constructed below. This avoids an ambiguity in
+literal global attraction when a fixed point coexists with a cycle.
+A one-sided saddle-node with no trapping neighbourhood is outside
+this convention.
+
+\begin{theorem}\label{main}
+Suppose $\OO$ is an attracting cycle with dense basin in the positive
+invariant interval. Then \eqref{kernel} has a unique absolutely
+continuous stationary law. For every open neighbourhood $V$ of
+$\OO$ there are $C_V,a_V>0$ such that
+\begin{equation}\label{concentration}
+ \mu_n(V^c)+\sup_{y\notin V}h_n(y)\le C_V e^{-a_V n}.
+\end{equation}
+Moreover
+\[
+ \mu_n\Longrightarrow\frac1m\sum_{j=0}^{m-1}\delta_{z_j},\qquad
+ \Lambda_n:=\int \log|T'|\,d\mu_n
+ \ \longrightarrow\ \frac1m\log|(T^m)'(z_0)|
+\]
+with value $-\infty$ allowed. No uniform contraction on
+$\supp\mu_n$ is required.
+\end{theorem}
+
+The exponent is the average of the log derivative of the
+\emph{deterministic} map along a stationary noisy trajectory,
+as in \cite[(4.1)--(4.2)]{LL}. The derivative of a random update
+would include a derivative of $\sigma$.
+
+The entrance and exit estimates used below are elementary versions
+of the small-noise estimates of \cite{Kifer}. The Gaussian
+linearisation at stable orbits has earlier spectral treatments,
+including Mayberry's work on circle maps \cite{May}. Noble,
+Karimeddiny, Hastings and Machta \cite{Noble} derived quartic
+critical fluctuations for noisy period doubling by a weak-noise
+analysis of a metastable distribution. We use their work as the
+precedent for the quartic form. Here the limits concern invariant
+probability measures of the original kernel. We prove moment
+convergence throughout the window and determine the signed
+correction for the singular observable $\log|T'|$.
+
+\section{A uniform return estimate}
+
+\begin{lemma}\label{interval}
+There is a compact interval $J\subset(0,1)$ with
+$T(J)\subset\operatorname{int}J$ invariant for all the kernels
+\eqref{kernel}. It carries every absolutely continuous stationary
+law. The same $J$ can be used for sufficiently close parameters.
+\end{lemma}
+\begin{proof}
+Differentiation gives
+\[
+ T'(x)=\frac{\omega(1-x)^3-bx^3}{D(x)^{3/2}},\quad
+ c=\frac{\omega^{1/3}}{b^{1/3}+\omega^{1/3}},\quad
+ \Delta=(b^{1/3}+\omega^{1/3})^{-3/2}.
+\]
+The critical point is quadratic. With $s=\beta\sigma$,
+\[
+ \frac{\sigma(x)}{T(x)}
+ =\frac{b x^2}{D(x)}\sqrt{\frac{1+x}{1-x}}
+\]
+is strictly increasing with positive derivative. Thus
+$s(x)<T(x)$ for $0<x<U$ since $s(U)\le T(U)$.
+Also $\sigma'(c)>0$. The maxima of $T$ and $\sigma$ cannot
+coincide, so $U_0=\max(T+s)<U$. Choose $U_0<u<U$.
+As $T'(0)=1/\sqrt\omega>1$ and $s(x)=O(x^3)$, we have
+$T(x)-s(x)\ge(1+\eta)x$ near zero for some $\eta>0$.
+Compactness away from zero now gives $l>0$ so small that
+$T-s>l$ on $[l,u]$. Take $J=[l,u]$. All inequalities persist in
+a parameter neighbourhood. After the first step positive values
+are at most $U_0$, and small positive values grow until entering
+$J$. A negative value in the extension of \cite[Section~3.2]{LL} maps
+deterministically into the positive interval. An absolutely continuous initial
+law gives no mass to the exceptional endpoints or to a subsequent
+exact hit of zero. Invariance and bounded convergence prove the claim.
+\end{proof}
+
+For clarity, the negative Schwarzian condition used for the leverage
+map in \cite[Section~3.3]{LL} can also be checked algebraically. With
+$y=x/(1-x)$ and $ST=T'''/T'-\tfrac32(T''/T')^2$, direct
+differentiation gives
+\begin{align}
+ ST(x)&=-\frac{3b\omega(1+y)^4 P(y)}
+ {2(by^2+\omega)^2(by^3-\omega)^2},\label{schwarz}\\
+ P(y)&=2b^2y^5(y+4)+b\omega y^2(y^2+14y+1)
+                +2\omega^2(4y+1).\notag
+\end{align}
+This is negative off $c$. We use the sign when a multiplier is $-1$.
+
+\begin{lemma}\label{return}
+Let $T$ be continuous on a compact invariant interval $J$ with
+$T(J)\subset\operatorname{int}J$. Let the cycle have dense basin
+and arbitrarily small disjoint open intervals $V_j\ni z_j$ such
+that $T(\overline V_j)\subset V_{j+1}$. Write $V=\bigcup_j V_j$.
+Assume that the kernels on $J$ have continuous densities and,
+for some fixed positive constants,
+\begin{align}
+ p_n(x,y)&\le C\sqrt n\exp(-a n|y-T(x)|^2),\label{ub}\\
+ p_n(x,y)&\ge C^{-1}\sqrt n\exp(-A n|y-T(x)|^2)
+           \quad (|y-T(x)|<r).\label{lb}
+\end{align}
+Then every stationary law satisfies $\mu_n(V^c)\le C_V e^{-a_V n}$.
+The conclusion holds also when the centres on the right of
+\eqref{ub}--\eqref{lb} are $T_n\to T$ uniformly, with uniform
+constants and a common invariant interval.
+\end{lemma}
+\begin{proof}
+The distance from $T(\overline V_j)$ to $V_{j+1}^c$ has a positive
+minimum over $j$. Thus each step from $V_j$ misses $V_{j+1}$ with
+probability at most $e^{-\alpha n}$ for all sufficiently large $n$,
+uniformly also for $T_n$.
+
+For every $\delta>0$ we claim that for some fixed $N$ and all large
+$n$,
+\begin{equation}\label{entrance}
+ \inf_{x\in J}P_n^N(x,V)\ge e^{-\delta n}.
+\end{equation}
+Choose $0<d<r$ with $Ad^2<\delta/2$. For each $x$, take a point of
+the basin within $d/3$ of $T(x)$. A small interval about that point
+is sent strictly into $V$ by some finite deterministic iterate.
+Reduce the interval and take a neighbourhood of $x$ so that all the
+required first jumps have size below $d$ relative to $T_n$.
+The probability to land in this interval is bounded below by its
+length times $C^{-1}\sqrt n e^{-And^2}$. By continuity, subsequent
+steps reach $V$ if their deviations stay below a fixed tolerance.
+This has probability tending uniformly to one by \eqref{ub}.
+Use a finite subcover and pad the shorter paths in $V$ to the largest
+length. This proves \eqref{entrance}. Stationarity at time $N$ gives
+\[
+ \mu_n(V^c)e^{-\delta n}
+ \le \int_V P_n^N(x,V^c)\,\mu_n(dx)\le N e^{-\alpha n}.
+\]
+Choose $\delta<\alpha$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Local asymptotic stability gives the trapping intervals in
+Lemma~\ref{return}. Indeed a sufficiently small interval about
+$z_0$ maps strictly inside itself under the return map in the
+contracting case. For a neutral return, take a small interval on
+which the return is monotone. If increasing, it moves each endpoint
+strictly inward by stability and attraction. If decreasing, its
+square does so. Choose the left endpoint $a<z_0$ close and the
+right one just above $T^m(a)$ so that $T^m$ of the right endpoint
+is still above $a$. In all cases enlarge the intermediate images
+slightly and successively, preserving strict inclusion at the last
+step by continuity.
+
+On $J$, $\sigma$ is bounded above and below by positive constants.
+The two bounds of Lemma~\ref{return} follow. Existence follows
+from compactness and the Feller property. To see uniqueness, the
+support of any stationary law contains $T(x)$ for every $x$ in the
+support and contains a neighbourhood of $T(x)$ by positivity of the
+kernel there. This neighbourhood meets the basin. Hence every such
+support contains the cycle and every stationary density is positive
+near each cycle point. Distinct ergodic laws would be mutually
+singular, which proves uniqueness by ergodic decomposition.
+
+For a prescribed neighbourhood choose smaller trapping intervals
+with closures in it. In the formula for $h_n$, initial points outside
+the smaller intervals contribute at most $C\sqrt n\,\mu_n(V^c)$.
+From inside, reaching outside the prescribed neighbourhood costs a
+fixed deviation. This proves \eqref{concentration}. Every weak limit
+is $T$-invariant by uniform concentration of the kernels and is
+supported on the cycle, which gives equal weights. More precisely
+the probabilities of the trapping intervals differ from $1/m$ by
+$O(e^{-a n})$ by the one-step estimate and stationarity. The same
+bounds hold for nearby $T_n\to T$ and any stationary laws, with
+intervals chosen for $T$.
+
+Off a neighbourhood of the cycle, the density bound controls the
+integral of $|\log|T'||$ since its only possible singularity on $J$ is
+logarithmic. On the cycle neighbourhoods the integrand is continuous
+unless $c$ belongs to the cycle. In that case truncate the logarithm
+below at $-B$, use weak convergence and then send $B$ to infinity
+to obtain a limit of $-\infty$.
+\end{proof}
+
+\section{Height, width and the logarithmic singularity}\label{sec:profile}
+Let $a_j=T'(z_j)$, $\sigma_j=\sigma(z_j)$ and
+$A=\prod_j a_j$. Assume $|A|<1$ in this section. Define periodic
+sequences by
+\begin{equation}\label{rec}
+ v_{j+1}=a_j^2 v_j+\sigma_j^2,\qquad
+ d_{j+1}=a_j d_j+\tfrac12 T''(z_j)v_j .
+\end{equation}
+The one-period recursions have coefficients $A^2$ and $A$, so these
+sequences exist uniquely and $v_j>0$. Write $\varphi_v$ for the
+centred normal density of variance $v$, and $g=\log|T'|$.
+
+\begin{theorem}\label{profiles}
+For sufficiently small trapping intervals $V_j$, the functions
+\[
+ y\longmapsto
+ \eps h_n(z_j+\eps y)\ind_{V_j}(z_j+\eps y)
+\]
+converge uniformly and in $L^1((1+|y|^k)\,dy)$ to
+$\varphi_{v_j}(y)/m$ for every finite $k\ge0$.
+If $c\notin\OO$, then
+\begin{equation}\label{noncrit}
+ \Lambda_n=\frac{\log|A|}{m}+
+ \frac{1}{mn}\sum_j\left(g'(z_j)d_j+
+                 \tfrac12 g''(z_j)v_j\right)+o(n^{-1}).
+\end{equation}
+If $z_i=c$, then, with $Z$ standard normal,
+\begin{equation}\label{crit}
+ \Lambda_n=-\frac{\log n}{2m}+
+ \frac1m\left[\log\!\left(|T''(c)|\sqrt{v_i}\right)
+      +\E\log|Z|+\sum_{j\ne i}g(z_j)\right]+o(1).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Choose $V_j$ so that $|T^m(x)-z_j|\le q|x-z_j|$ there with
+$q<1$. For every fixed number $l$ of steps and every $k\ge1$,
+\begin{equation}\label{finite}
+ \sup_{x\in J}\|X_l-T^l(x)\|_{L^k(\PP_x)}\le C_{k,l}\eps.
+\end{equation}
+This follows by iteration, since the innovations have uniformly
+bounded moments and $T$ is Lipschitz on $J$. In stationarity let
+$D_{j,n}$ be the $L^k$ norm of
+$(X_0-z_j)\ind_{\{X_0\in V_j\}}$. Returning after $m$ steps and
+using Minkowski's inequality gives
+\[
+ D_{j,n}\le qD_{j,n}+C_k\eps+O(e^{-a_k n}).
+\]
+The last term bounds arrivals from other phases or from outside
+the trapping intervals by Theorem~\ref{main} and its proof.
+Consequently every conditional moment of
+$Y_{j,n}=(X_0-z_j)/\eps$ given $X_0\in V_j$ is bounded uniformly.
+
+Along any jointly converging subsequence of these conditional laws,
+one step of \eqref{chain} gives
+$Y_{j+1}\stackrel{d}=a_jY_j+\sigma_j Z$ with independent $Z$ on the
+right. Phase errors are exponentially small and $Z_{1,n}$ tends
+to a standard normal. The return recursion is a contraction with
+Gaussian innovation. Iterating it identifies the unique laws
+$N(0,v_j)$, with convergence of every moment by uniform integrability.
+
+For $z_{j+1}+\eps y$ in a compact range of rescaled coordinates,
+integrate \eqref{kernel} over $V_j$ and multiply by $\eps$.
+On bounded sets of input coordinates $u=(x-z_j)/\eps$ the resulting
+kernel converges uniformly to
+$\varphi_{\sigma_j^2}(y-a_j u)$. The complement is controlled by
+the moment bounds and the uniform boundedness of the rescaled kernel.
+All other phases contribute exponentially little on $V_{j+1}$.
+This proves locally uniform convergence by the normal convolution
+identity. For $|y|>1$ separate $|u|\le |y|/(2L)$ and its complement,
+with $L\ge1$ a Lipschitz constant of $T$. The former gives a Gaussian
+bound and the latter is $O_k(|y|^{-k})$ for arbitrary $k$.
+The exponentially small phase error has the same polynomial bound
+since $|y|\le |J|/\eps$ on the interval in question. This proves
+both assertions about the densities.
+
+Write $e_j=\E[X_0-z_j\mid X_0\in V_j]$. Symmetry of the noise and
+Taylor expansion give
+$e_{j+1}=a_je_j+\eps^2 T''(z_j)v_j/2+o(\eps^2)$.
+The change in conditioning costs exponentially little by the phase
+bounds. Solving the cyclic system gives $e_j=\eps^2d_j+o(\eps^2)$.
+Taylor expansion of $g$ now proves \eqref{noncrit}. At the critical
+phase use instead
+\[
+ g(c+\eps y)=\log\eps+\log|T''(c)|+\log|y|+O(\eps |y|).
+\]
+Uniform boundedness of the rescaled densities controls the logarithm
+near zero and the moment bounds control it at infinity. This gives
+\eqref{crit}, including the constant term.
+\end{proof}
+
+\section{A period doubling}\label{sec:flip}
+Suppose $A=-1$. Consider leverage parameters tending to the original
+ones, with maps $T_n$ and scales $\sigma_n$ in place of $T,\sigma$
+in \eqref{chain}. The continued cycle $z_{j,n}$ is well defined
+by the implicit function theorem since $A-1\ne0$. Set $l=2m$,
+$F_n=T_n^l$, $F=T^l$ and assume
+\begin{equation}\label{window}
+ (F_n'(z_{j,n})-1)/\eps\longrightarrow\theta\in\R .
+\end{equation}
+The derivative is the same at all phases. For $j$ interpreted
+cyclically define
+\[
+ \kappa_j=-\tfrac13 S(T^m)(z_j)>0,\qquad
+ Q_j=\sum_{i=0}^{l-1}\sigma_{j+i}^2
+         \prod_{h=i+1}^{l-1}a_{j+h}^2 .
+\]
+The sign follows from \eqref{schwarz} and the Schwarzian chain rule.
+Use the fixed trapping intervals of the limiting map. The perturbed
+deterministic cycle may already be unstable.
+
+\begin{theorem}\label{flip}
+Under the basin hypothesis of Theorem~\ref{main} for the limiting
+map, take any stationary densities for the perturbed kernels.
+Conditionally on $X_0\in V_j$,
+\begin{equation}\label{limit}
+ n^{1/4}(X_0-z_{j,n})\Longrightarrow Y_j,\qquad
+ f_j(y)=C_j\exp\left(\frac{\theta y^2-\kappa_j y^4/2}{Q_j}\right)
+\end{equation}
+where $f_j$ is the density of $Y_j$. Every absolute moment converges.
+For $\Lambda_n=\int\log|T_n'|\,d\mu_n$,
+\begin{align}
+ \lim_{n\to\infty}\sqrt n\,\Lambda_n
+ &=\frac{1}{lm}\sum_j\left(\theta-3\kappa_j\E Y_j^2\right)\notag\\
+ &=-\frac{2}{lm}\sum_j
+     \frac{\E(\theta Y_j-\kappa_jY_j^3)^2}{Q_j}<0.\label{sign}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Fix the phase and write $z=z_{j,n}$, $\kappa=\kappa_j$, $Q=Q_j$.
+For $P=T^m$ one has $(P\circ P)''(z_j)=0$ and
+$(P\circ P)'''(z_j)=2SP(z_j)$ since $P'(z_j)=-1$.
+For the perturbed maps the second derivative of $F_n$ at $z$ is
+$O(\eps)$ by the factor $P_n'(z)(P_n'(z)+1)$ with $P_n=T_n^m$.
+Thus, writing $\theta_n=(F_n'(z)-1)/\eps$,
+\begin{equation}\label{cubic}
+ F_n(z+u)-z=(1+\eps\theta_n)u+O(\eps u^2)
+                  -(\kappa+o(1))u^3+O(u^4).
+\end{equation}
+All remainders are uniform on a small fixed interval. In particular
+the limiting return draws in both sides and supplies the local
+trapping intervals used in Lemma~\ref{return}.
+
+The random $l$-step error $E_n=X_l-F_n(x)$ from $X_0=x$ satisfies,
+uniformly on $J$,
+\begin{equation}\label{noise}
+ \E_x E_n=O(\eps^2),\quad
+ \E_x E_n^2=\eps^2(Q_n(x)+o(1)),\quad
+ \E_x|E_n|^k\le C_k\eps^k\quad(k\ge1),
+\end{equation}
+where $Q_n(x)\to Q$ when $x\to z_j$. Indeed subtract the
+deterministic iterates and divide by $\eps$. The linearised errors
+start at zero and obey
+\[
+ U_{i+1}=T_n'(T_n^ix)U_i+\sigma_n(T_n^ix)Z_{i+1,n}.
+\]
+The difference from the actual scaled errors is $O(\eps)$ in every
+fixed $L^k$ by Taylor's formula, the uniform version of
+\eqref{finite} and induction. The linear errors are centred and their
+variances follow the sum-of-products formula for $Q_j$ along the
+corresponding deterministic orbit, up to an innovation variance
+tending to one. This proves \eqref{noise}.
+
+For each integer $k\ge1$, shrink the phase intervals if necessary.
+The choice of intervals does not affect conditional polynomial
+moments up to exponentially small errors. Equations
+\eqref{cubic}--\eqref{noise} give
+\begin{align}
+ \E_{z+u}|X_l-z|^{2k}-|u|^{2k}
+ \le {}&-c_k |u|^{2k+2}+C_k\eps |u|^{2k}\notag\\
+       &+C_k\eps^2|u|^{2k-2}+C_k\eps^{2k}.\label{drift}
+\end{align}
+Indeed the deterministic ratio is at most $1+C\eps-c u^2$
+in absolute value. The linear error term in the binomial expansion
+uses the mean in \eqref{noise}, and for powers $r\ge2$ use
+$\eps^r |u|^{2k-r}\le\eps^2|u|^{2k-2}+\eps^{2k}$.
+Average conditionally over the phase. The left side is exponentially
+small by stationarity and the $l$-step phase bounds, also for the
+perturbed parameters. Young's inequality absorbs the two mixed
+powers on the right at cost $O_k(\eps^{k+1})$. Hence
+$\E[|X_0-z|^{2k+2}\mid X_0\in V_j]=O_k(\eps^{k+1})$.
+This yields tightness and uniform integrability of every power of
+the rescaled variable.
+
+Write $y=u/\sqrt\eps$ and $B(y)=\theta y-\kappa y^3$.
+For any smooth compactly supported test function $\phi$,
+\[
+ \frac{\E_{z+\sqrt\eps y}\phi((X_l-z)/\sqrt\eps)-\phi(y)}
+      {\eps}
+ \ \longrightarrow\ B(y)\phi'(y)+\tfrac12 Q\phi''(y)
+\]
+locally uniformly by Taylor expansion. More explicitly, the first
+two scaled incremental moments after division by $\eps$ converge
+to $B(y)$ and $Q$, and the third absolute moment after this division
+is $O(\sqrt\eps)$ on bounded sets. The first moment bound on the
+whole phase interval is $C(1+|y|^3)$ and the second is
+$C(1+|y|^6)$ by \eqref{cubic}--\eqref{noise}, both after division
+by $\eps$ and with the first moment taken with its sign.
+Taylor's inequality of order two thus gives a polynomial bound
+for passage to expectations. Stationarity makes the limiting
+integral zero, since the phase error divided by $\eps$ still
+vanishes.
+
+Any limiting law $\pi$ solves the distributional equation
+\[
+ \tfrac12 Q\pi'-B\pi=C.
+\]
+Multiplication by $\exp(-\int_0^y 2B(v)/Q\,dv)$ shows that $\pi$
+has a density.
+A nonzero constant flux $C$ would make the density negative at one
+end, since the primitive of that integrating factor diverges with
+opposite signs at the two ends. Normalisation gives \eqref{limit}.
+
+Finally, put $g_n=\log|T_n'|$. Near the limiting cycle replace $g_n$
+by a smooth cutoff agreeing there and with uniformly bounded first
+two derivatives. The stationary integral changes by exponentially
+little, since the critical point stays separated and the logarithmic
+singularities have uniformly bounded $L^1(J)$ norm. Start in smaller
+phase intervals on which all $l$ deterministic iterates stay in the
+agreement region. Using \eqref{noise} for each intermediate step,
+Taylor expansion replaces their expected sum of cutoff observables
+by $\log|F_n'(x)|$ with uniform error $O(\eps^2)$. By stationarity
+the integrated sum is $l\Lambda_n$ up to the cutoff error.
+Taylor expansion of $F_n'$ at $z$ gives
+\[
+ \log|F_n'(z+u)|=\eps\theta_n-3(\kappa+o(1))u^2+
+ O(\eps^2+\eps|u|+|u|^3).
+\]
+The moment bounds give the first line of \eqref{sign}. Integration
+by parts using $f_j'=2Bf_j/Q$ gives its second line.
+\end{proof}
+
+\subsection{The first flip in leverage coordinates}
+The multiplier at the positive fixed point is
+$T'(p_*)=(\omega-p_*)/(1-p_*)$. Thus the first flip occurs at
+$p_*=(1+\omega)/2$ whenever this point lies in the admissible
+parameter region and attracts at the transition.
+For instance take $\omega=1/2$ and $b=1/18$. Then $p_*=3/4$,
+$c\in(0.675,0.676)$, $\Delta\in(0.784,0.786)$ and
+$T(\Delta)>0.70$ by substitution. Every positive interior orbit
+enters $[T(\Delta),\Delta]$. Indeed after one step its value is
+at most $\Delta$ and while below $T(\Delta)$ it increases, with
+no positive fixed point there. On this invariant interval $T$
+is decreasing. For $F=T^2$, the function $1/\sqrt{F'}$ is strictly
+convex since its second derivative is $-SF/(2\sqrt{F'})$.
+It equals one with derivative zero at $p_*$. Thus $0<F'<1$
+elsewhere on the interval, proving global attraction there.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=5.3cm,y=5.3cm,font=\small]
+\fill[sea!8] (.705,0) rectangle (.78486,.87);
+\draw[->](0,0)--(1.07,0)node[right]{$x$};
+\draw[->](0,0)--(0,.93)node[above]{$T(x)$};
+\draw[densely dashed](0,0)--(.87,.87);
+\draw[very thick,sea,domain=0:1,samples=150]plot(\x,{\x*(1-\x)/sqrt(\x*\x/18+(1-\x)^2/2)});
+\draw[thin,dotted](.67533,0)node[below]{$c$}--(.67533,.78486)--(0,.78486)node[left]{$\Delta$};
+\draw[very thick,rust,dashed](.635,.865)--(.88,.62);
+\fill(.75,.75)circle(1.55pt);
+\draw(.75,.75)--(.895,.82)node[right]{$(p_*,p_*)$};
+\draw(1,0)node[below]{$1$};
+\draw(0,0)node[below]{$0$};
+\end{tikzpicture}
+\caption{The leverage map at the flip. The fixed point has slope
+$-1$ (red dashes). The shaded range of inputs is the invariant
+interval on the decreasing branch.}
+\end{figure}
+
+Here $ST(p_*)=-320$ and $\sigma(p_*)=3\sqrt7/8$, so
+$\kappa=320/3$, $Q=63/32$. Varying $p_{*,n}=3/4+\gamma/\sqrt n$
+at fixed $\omega$ gives $\theta=16\gamma$.
+At the flip itself \eqref{sign} reduces to
+\[
+ \lim_{n\to\infty}\sqrt n\,\Lambda_n
+ =-\frac32\sqrt{2\kappa Q}\,
+       \frac{\Gamma(3/4)}{\Gamma(1/4)}.
+\]
+This follows by integrating the quartic density at $\theta=0$.
+The sign test can therefore remain negative on either side of
+the deterministic transition at the resolution of this window.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.54cm,y=3.15cm,font=\small]
+\draw[->](-2.6,0)--(2.69,0)node[right]{$u$};
+\draw[->](-2.55,0)--(-2.55,1.03)node[above]{density};
+\foreach \k in {-2,-1,0,1,2}{\draw(\k,.02)--(\k,-.02)node[below]{$\k$};}
+\foreach \k in {0.4,0.8}{\draw(-2.57,\k)node[left]{$\k$}--(-2.51,\k);}
+\draw[very thick,sea,domain=-2.43:2.43,samples=121]plot(\x,{.854064*exp(-2*\x*\x-.5*\x*\x*\x*\x)});
+\draw[thick,densely dotted,domain=-2.43:2.43,samples=121]plot(\x,{.463865*exp(-.5*\x*\x*\x*\x)});
+\draw[very thick,rust,dashed,domain=-2.43:2.43,samples=121]plot(\x,{.067826*exp(2*\x*\x-.5*\x*\x*\x*\x)});
+\draw[very thick,sea](.88,.94)--(1.29,.94)node[right,text=black]{$t=-2$};
+\draw[thick,densely dotted](.88,.81)--(1.29,.81)node[right,text=black]{$t=0$};
+\draw[very thick,rust,dashed](.88,.68)--(1.29,.68)node[right,text=black]{$t=2$};
+\end{tikzpicture}
+\caption{Limiting densities in \eqref{limit} in the coordinates
+$u=(\kappa/Q)^{1/4}y$ and $t=\theta/\sqrt{\kappa Q}$.
+Each curve is proportional to $\exp(tu^2-u^4/2)$.}
+\end{figure}
+
+\section{A counterexample under moment assumptions alone}
+
+The upper density estimate in \eqref{ub} does more than bound
+the probability of a large move. The following perturbation
+satisfies the support, vanishing-moment and fixed-$n$ variation
+conditions of \cite[Section~3.2]{LL}. Its very rare moves have a density
+high enough to affect even the limit of the exponent.
+
+\begin{proposition}\label{counter}
+There are a leverage map with an attracting fixed point $p_*\ne c$
+and even smooth innovation densities of fixed state-dependent support
+such that the conditional variances are $O(1/n)$ uniformly and
+$\sup_{\supp\mu_n}|T'|\le1/4$. The stationary laws converge to
+$\delta_{p_*}$, yet
+\[
+ h_n(c)\longrightarrow\infty,\qquad
+ \int\log|T'|\,d\mu_n\longrightarrow-\infty.
+\]
+The unscaled perturbations of the feedback coefficient have uniformly
+sub-Gaussian tails at scale $n^{-1/2}$.
+\end{proposition}
+\begin{proof}
+Fix $\omega=1/2$. At $p_*=1/2$ the fixed point is critical.
+Choose $r>0$ small, then $p_*<1/2$ sufficiently close to $1/2$,
+so that $J_0=[p_*-r,p_*+r]\subset(0,1)$,
+\[
+ 0<c-p_*<r/16,\qquad
+ \sup_{J_0}|T'|\le1/4,\qquad
+ T(J_0)\subset[p_*-r/4,p_*+r/4].
+\]
+Such choices follow by continuity and the multiplier formula.
+Here $\Delta<c$ for $p_*$ sufficiently close from below. Indeed
+$b>\omega$ gives $c<1/2$ and $T(c)/c=
+1/(\sqrt\omega\sqrt{1+(b/\omega)^{1/3}})<1$.
+All positive interior orbits converge to $p_*$ by monotonicity
+after the first step. Choose a smooth positive support radius $s$
+equal to $r/2$ on a neighbourhood of $J_0$, less than
+$\min\{(1-\Delta)/2,T(x)/2\}$ elsewhere in $(0,1)$ and of order
+$x^3$ near zero. This is possible by taking $r$ small and using
+smooth cutoffs. The interval $J_0$ is invariant.
+
+Let $k_{n,x}$ be the density proportional to
+$e^{-ny^2/2}\chi(y/s(x))$ in the innovation variable $y$, using a
+smooth cutoff. Let $\varphi$ be an even smooth probability bump on
+$[-1,1]$, positive at zero, and set
+$\varphi_w(y)=w^{-1}\varphi(y/w)$. Put
+$\alpha_n=e^{-n}$, $w_n=(r/32)\exp(-e^{2n})$.
+On $J_0$ replace $k_{n,x}$ by
+\begin{equation}\label{spike}
+ (1-\alpha_n) k_{n,x}(y)+
+ \frac{\alpha_n}{2}
+ \left[\varphi_{w_n}(y-c+T(x))+\varphi_{w_n}(y+c-T(x))\right].
+\end{equation}
+Both bumps lie strictly inside the support since
+$|c-T(x)|\le5r/16$. Taper $\alpha_n$ smoothly to zero on a slightly
+larger interval where the same strict containment holds.
+The densities are even, positive in the support interior, and
+of uniformly bounded variation on compact state intervals for
+each fixed $n$. Their means vanish. The base tails are bounded by
+$C e^{-a n t^2}$ at distance $t$ uniformly, by taking $\chi$
+nonincreasing on the positive half-line and comparing with the
+untruncated normal. The extra mass is at most $e^{-n}$ on a bounded
+support, giving the same type of tail bound and hence the asserted
+variance estimate.
+
+A stationary law on $J_0$ exists by compactness. The common positive
+component centred at $c$ gives uniqueness there by minorisation.
+Any absolutely continuous stationary law has support in a compact
+positive interval by the small-$x$ argument of Lemma~\ref{interval}.
+Its support contains $p_*$ by deterministic attraction and kernel
+positivity. In fact a finite cover by neighbourhoods of deterministic
+paths leading into the interior of $J_0$ gives a strictly positive
+uniform entrance probability at some finite time for each fixed $n$.
+Since $J_0$ is absorbing, stationarity places all mass there. Contraction and the variance bound give
+$\int|x-p_*|^2\,\mu_n(dx)=O(1/n)$.
+
+After translating by $T(x)$ the first narrow component in
+\eqref{spike} is centred at exactly $c$ for every $x\in J_0$.
+Consequently $h_n(c)\ge\alpha_n\varphi(0)/(2w_n)$.
+On that component $|T'|\le C w_n$, whereas $|T'|\le1/4$ on the
+rest of $J_0$. The exponent is bounded above by
+$(\alpha_n/2)\log(Cw_n)$ for large $n$, which tends to $-\infty$.
+\end{proof}
+
+The perturbation in \eqref{spike} changes the transition
+probabilities in total variation by at most $e^{-n}$.
+This explains why return estimates alone cannot settle the density
+question. For the prescribed Gaussian kernel the missing control is
+the pointwise bound in \eqref{ub}.
+
+\begin{thebibliography}{99}
+\bibitem{Kifer} Y. Kifer, \emph{Random Perturbations of Dynamical
+Systems}, Birkh\"auser, Boston, 1988.
+\bibitem{LL} F. Lillo, G. Livieri, S. Marmi, A. Solomko and S. Vaienti,
+Analysis of bank leverage via dynamical systems and deep neural networks,
+\emph{SIAM J. Financial Math.} \textbf{14} (2023), 598--643.
+\href{https://doi.org/10.1137/21M1412517}{doi:10.1137/21M1412517}.
+\bibitem{JSP} F. Lillo, G. Livieri, S. Marmi, A. Solomko and S. Vaienti,
+Unimodal maps perturbed by heteroscedastic noise: An application to
+a financial systems, \emph{J. Stat. Phys.} \textbf{190} (2023), 156.
+\href{https://doi.org/10.1007/s10955-023-03160-0}{doi:10.1007/s10955-023-03160-0}.
+\bibitem{May} J. Mayberry, Gaussian perturbations of circle maps:
+A spectral approach, \emph{Ann. Appl. Probab.} \textbf{19} (2009),
+1143--1171.
+\bibitem{Noble} A. E. Noble, S. Karimeddiny, A. Hastings and J. Machta,
+Critical fluctuations of noisy period-doubling maps,
+\emph{Eur. Phys. J. B} \textbf{90} (2017).
+\href{https://doi.org/10.1140/epjb/e2016-70641-1}{doi:10.1140/epjb/e2016-70641-1}.
+\end{thebibliography}
+\end{document}
